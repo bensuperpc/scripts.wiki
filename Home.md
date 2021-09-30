@@ -17,6 +17,7 @@ Scripts for Archlinux and Manjaro
 Scripts for audio (FFMPEG ...)
 
  - [`extract-audio`](#extract-audio)
+ - [`merge-audio`](#merge-audio)
 
 ## cryptography
 
@@ -45,7 +46,7 @@ Scripts for C/C++ development and cross platform
 
 ## docker
 
- - [`container-diff`](#container-diff)
+ - [`docker-container-diff`](#docker-container-diff)
  - [`docker-clean-all`](#docker-clean-all)
  - [`docker-clean`](#docker-clean)
  - [`docker-export`](#docker-export)
@@ -115,6 +116,7 @@ To create archives of game saves
  - [`make-bootable-usb`](#make-bootable-usb)
  - [`passwordgen`](#passwordgen)
  - [`replace-recursive`](#replace-recursive)
+ - [`remove-recursive`](#remove-recursive)
  - [`sysinfo`](#sysinfo)
  - [`update-grub`](#update-grub)
 
@@ -143,12 +145,16 @@ For encoding, creating, recording or downloading videos
  - [`screen-capture`](#screen-capture)
  - [`screen-capture-webcam`](#screen-capture-webcam)
  - [`gource-nvenc`](#gource-nvenc)
+ - [`gource-nvenc-screenless`](#gource-nvenc-screenless)
+ - [`gource-nvenc-screenless-4k`](#gource-nvenc-screenless-4k)
  - [`gource-h265`](#gource-h265)
  - [`h265-nvenc`](#h265-nvenc)
+ - [`merge-audio-video`](#merge-audio-video)
  - [`youtube-dl-playlist-full`](#youtube-dl-playlist-full)
  - [`youtube-dl-playlist-audio`](#youtube-dl-playlist-audio)
  - [`add-video-watermark`](#add-video-watermark)
  - [`add-video-logo`](#add-video-logo)
+ - [`split-video`](#split-video)
  - (WIP)
 ### clean-arch
 
@@ -179,7 +185,17 @@ $ extract archive1.zip archive2.7z archive3.rar
 Extract audio from video files, with ffmpeg (without re-encoding)
 
 ```bash
-$ extract-audio myvideo.mkv myextractedsound.mp3
+$ extract-audio <input video file with audio> <output audio file>
+```
+
+### merge-audio
+
+Merge multiple audio files, with ffmpeg (with re-encoding)
+
+```bash
+$ merge-audio <input audio file 1> <input audio file 2> <output audio file>
+$ merge-audio <input audio file 1> <input audio file 2> <input audio file 3> <output audio file>
+$ merge-audio <input audio file 1> <input audio file 2> <input audio file 3> <input audio file 4> <output audio file>
 ```
 
 ### digital-signature-check-RSA
@@ -280,7 +296,7 @@ Dockcross images list:
 $ dockcross-builder <dockcross image> <CMake arguments>
 ```
 
-### container-diff
+### docker-container-diff
 
 Display and analyse the differences between one or two containers:
 
@@ -288,9 +304,12 @@ Display and analyse the differences between one or two containers:
  - Files
  - apt & pip
 
+For local image add: **daemon://<img>**
+For remote image add: **remote://<img>**
+
 ```bash
-$ container-diff <img1> <img2>
-$ container-diff <img>
+$ docker-container-diff <img1> <img2>
+$ docker-container-diff <img>
 ```
 
 ### docker-clean-all
@@ -661,6 +680,14 @@ Replace string in files recursively
 $ replace-recursive <STR1> <STR2> <Extension (wihout point)>
 ```
 
+### remove-recursive
+
+Replace string in files recursively
+
+```bash
+$ remove-recursive <Text to remove (Remove line)>
+```
+
 ### sysinfo
 
 Generate archive with all system info
@@ -749,6 +776,23 @@ Add logo (ex: .png) in video
 $ add-video-logo <input video> <logo> <overlay X (from from the top-left)> <overlay Y (from from the top-left)> <output>
 ```
 
+### split-video
+
+Split video in part of x time
+
+```bash
+$ split-video <input video> <time (00:20:00 for parts of 20 minutes)>
+```
+
+### merge-audio-video
+
+Merge video and audio (shortest)
+
+```bash
+$ merge-audio-video <input video> <input audio> <output video>
+```
+
+
 ### screen-capture
 
 Screen capture (Video only) with ffmpeg and x11grab
@@ -777,7 +821,26 @@ $ screen-capture-webcam <output file>
 Generate video with all commit and repository evolution (with nvenc)
 
 ```bash
-$ gource-nvenc <output file>
+$ gource-nvenc <output file .mkv>
+$ gource-nvenc <input logo file> <output file .mkv>
+```
+
+### gource-nvenc-screenless
+
+Generate video with all commit and repository evolution in CLI, without screen (with nvenc and xvfb-run)
+
+```bash
+$ gource-nvenc-screenless <output file .mkv>
+$ gource-nvenc-screenless <input logo file> <output file .mkv>
+```
+
+### gource-nvenc-screenless-4k
+
+Generate video with all commit and repository evolution in CLI, without screen (with nvenc and xvfb-run), you need Gource 0.52 or build from source
+
+```bash
+$ gource-nvenc-screenless-4k <output file .mkv>
+$ gource-nvenc-screenless-4k <input logo file> <output file .mkv>
 ```
 
 ### gource-h265
